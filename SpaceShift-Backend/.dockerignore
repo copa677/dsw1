@@ -1,0 +1,7 @@
+target/
+*.jar
+.mvn/
+.git/
+.vscode/
+Dockerfile
+docker-compose.yml

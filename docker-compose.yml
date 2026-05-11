@@ -1,0 +1,38 @@
+services:
+  backend:
+    build:
+      context: ./SpaceShift-Backend
+      dockerfile: Dockerfile
+    container_name: spaceshift-backend
+    ports:
+      - "8081:8080" # Mapping local 8081 to container 8080
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/SW1
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=password
+      # Add other environment variables as needed from .env.example
+    networks:
+      - backend
+      - frontend
+
+  frontend:
+    build:
+      context: ./SpaceShift-Frontend
+      dockerfile: Dockerfile
+    container_name: spaceshift-frontend
+    ports:
+      - "5000:3000" # Mapping local 5000 to Node.js/Nitro 3000
+    environment:
+      - VITE_API_BASE_URL=http://backend:8080/api # Use service name 'backend' on the internal network
+    depends_on:
+      - backend
+    networks:
+      - frontend
+      - backend
+
+networks:
+  backend:
+    external: true
+  frontend:
+    driver: bridge
