@@ -11,7 +11,7 @@ COPY . .
 
 # Build the application
 # We increase memory limit as the build is heavy
-ENV NODE_OPTIONS="--max-old-space-size=4096"
+ENV NODE_OPTIONS="--max-old-space-size=2048"
 RUN npm run build
 
 # Stage 2: Runtime
