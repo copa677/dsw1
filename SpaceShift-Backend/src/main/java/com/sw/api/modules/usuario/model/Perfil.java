@@ -38,4 +38,10 @@ public class Perfil extends Auditable {
     @ManyToOne
     @JoinColumn(name = "id_tipo_perfil", nullable = false)
     private TipoPerfil tipoPerfil;
+
+    @Column(name = "saldo_creditos")
+    private Integer saldoCreditos = 1000;
+
+    @Column(name = "wallet_address", length = 42)
+    private String walletAddress;
 }

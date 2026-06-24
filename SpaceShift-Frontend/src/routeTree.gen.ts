@@ -16,18 +16,25 @@ import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicVerificarCodigoRouteImport } from './routes/_public/verificar-codigo'
 import { Route as PublicRecuperarPasswordRouteImport } from './routes/_public/recuperar-password'
 import { Route as PublicFaqRouteImport } from './routes/_public/faq'
+import { Route as PublicCreditosRouteImport } from './routes/_public/creditos'
 import { Route as PublicCambiarPasswordRouteImport } from './routes/_public/cambiar-password'
 import { Route as AuthSettingsRouteImport } from './routes/_auth/settings'
 import { Route as AuthReportesRouteImport } from './routes/_auth/reportes'
 import { Route as AuthPublicarRouteImport } from './routes/_auth/publicar'
 import { Route as AuthProfileRouteImport } from './routes/_auth/profile'
 import { Route as AuthGestionarUsuariosRouteImport } from './routes/_auth/gestionar-usuarios'
+import { Route as AuthFavoritosRouteImport } from './routes/_auth/favoritos'
 import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
 import { Route as AuthDashboardIndexRouteImport } from './routes/_auth/dashboard/index'
 import { Route as PublicPublicacionIdRouteImport } from './routes/_public/publicacion.$id'
+import { Route as PublicPublicacionTour3dIdRouteImport } from './routes/_public/publicacion-tour-3d.$id'
+import { Route as AuthDashboardProponerContratoRouteImport } from './routes/_auth/dashboard/proponer-contrato'
 import { Route as AuthDashboardInmueblesRouteImport } from './routes/_auth/dashboard/inmuebles'
 import { Route as AuthDashboardContratosRouteImport } from './routes/_auth/dashboard/contratos'
 import { Route as AuthDashboardClientesRouteImport } from './routes/_auth/dashboard/clientes'
+import { Route as AuthCrearOfertaIdRouteImport } from './routes/_auth/crear-oferta.$id'
+import { Route as AuthDashboardContratosIndexRouteImport } from './routes/_auth/dashboard/contratos.index'
+import { Route as AuthDashboardContratosIdRouteImport } from './routes/_auth/dashboard/contratos.$id'
 
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
@@ -62,6 +69,11 @@ const PublicFaqRoute = PublicFaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicCreditosRoute = PublicCreditosRouteImport.update({
+  id: '/creditos',
+  path: '/creditos',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicCambiarPasswordRoute = PublicCambiarPasswordRouteImport.update({
   id: '/cambiar-password',
   path: '/cambiar-password',
@@ -92,6 +104,11 @@ const AuthGestionarUsuariosRoute = AuthGestionarUsuariosRouteImport.update({
   path: '/gestionar-usuarios',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthFavoritosRoute = AuthFavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthDashboardRoute = AuthDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -107,6 +124,18 @@ const PublicPublicacionIdRoute = PublicPublicacionIdRouteImport.update({
   path: '/publicacion/$id',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicPublicacionTour3dIdRoute =
+  PublicPublicacionTour3dIdRouteImport.update({
+    id: '/publicacion-tour-3d/$id',
+    path: '/publicacion-tour-3d/$id',
+    getParentRoute: () => PublicRoute,
+  } as any)
+const AuthDashboardProponerContratoRoute =
+  AuthDashboardProponerContratoRouteImport.update({
+    id: '/proponer-contrato',
+    path: '/proponer-contrato',
+    getParentRoute: () => AuthDashboardRoute,
+  } as any)
 const AuthDashboardInmueblesRoute = AuthDashboardInmueblesRouteImport.update({
   id: '/inmuebles',
   path: '/inmuebles',
@@ -122,43 +151,73 @@ const AuthDashboardClientesRoute = AuthDashboardClientesRouteImport.update({
   path: '/clientes',
   getParentRoute: () => AuthDashboardRoute,
 } as any)
+const AuthCrearOfertaIdRoute = AuthCrearOfertaIdRouteImport.update({
+  id: '/crear-oferta/$id',
+  path: '/crear-oferta/$id',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthDashboardContratosIndexRoute =
+  AuthDashboardContratosIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthDashboardContratosRoute,
+  } as any)
+const AuthDashboardContratosIdRoute =
+  AuthDashboardContratosIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthDashboardContratosRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/': typeof PublicIndexRoute
   '/dashboard': typeof AuthDashboardRouteWithChildren
+  '/favoritos': typeof AuthFavoritosRoute
   '/gestionar-usuarios': typeof AuthGestionarUsuariosRoute
   '/profile': typeof AuthProfileRoute
   '/publicar': typeof AuthPublicarRoute
   '/reportes': typeof AuthReportesRoute
   '/settings': typeof AuthSettingsRoute
   '/cambiar-password': typeof PublicCambiarPasswordRoute
+  '/creditos': typeof PublicCreditosRoute
   '/faq': typeof PublicFaqRoute
   '/recuperar-password': typeof PublicRecuperarPasswordRoute
   '/verificar-codigo': typeof PublicVerificarCodigoRoute
+  '/crear-oferta/$id': typeof AuthCrearOfertaIdRoute
   '/dashboard/clientes': typeof AuthDashboardClientesRoute
-  '/dashboard/contratos': typeof AuthDashboardContratosRoute
+  '/dashboard/contratos': typeof AuthDashboardContratosRouteWithChildren
   '/dashboard/inmuebles': typeof AuthDashboardInmueblesRoute
+  '/dashboard/proponer-contrato': typeof AuthDashboardProponerContratoRoute
+  '/publicacion-tour-3d/$id': typeof PublicPublicacionTour3dIdRoute
   '/publicacion/$id': typeof PublicPublicacionIdRoute
   '/dashboard/': typeof AuthDashboardIndexRoute
+  '/dashboard/contratos/$id': typeof AuthDashboardContratosIdRoute
+  '/dashboard/contratos/': typeof AuthDashboardContratosIndexRoute
 }
 export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/': typeof PublicIndexRoute
+  '/favoritos': typeof AuthFavoritosRoute
   '/gestionar-usuarios': typeof AuthGestionarUsuariosRoute
   '/profile': typeof AuthProfileRoute
   '/publicar': typeof AuthPublicarRoute
   '/reportes': typeof AuthReportesRoute
   '/settings': typeof AuthSettingsRoute
   '/cambiar-password': typeof PublicCambiarPasswordRoute
+  '/creditos': typeof PublicCreditosRoute
   '/faq': typeof PublicFaqRoute
   '/recuperar-password': typeof PublicRecuperarPasswordRoute
   '/verificar-codigo': typeof PublicVerificarCodigoRoute
+  '/crear-oferta/$id': typeof AuthCrearOfertaIdRoute
   '/dashboard/clientes': typeof AuthDashboardClientesRoute
-  '/dashboard/contratos': typeof AuthDashboardContratosRoute
   '/dashboard/inmuebles': typeof AuthDashboardInmueblesRoute
+  '/dashboard/proponer-contrato': typeof AuthDashboardProponerContratoRoute
+  '/publicacion-tour-3d/$id': typeof PublicPublicacionTour3dIdRoute
   '/publicacion/$id': typeof PublicPublicacionIdRoute
   '/dashboard': typeof AuthDashboardIndexRoute
+  '/dashboard/contratos/$id': typeof AuthDashboardContratosIdRoute
+  '/dashboard/contratos': typeof AuthDashboardContratosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -166,21 +225,28 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
   '/_auth/dashboard': typeof AuthDashboardRouteWithChildren
+  '/_auth/favoritos': typeof AuthFavoritosRoute
   '/_auth/gestionar-usuarios': typeof AuthGestionarUsuariosRoute
   '/_auth/profile': typeof AuthProfileRoute
   '/_auth/publicar': typeof AuthPublicarRoute
   '/_auth/reportes': typeof AuthReportesRoute
   '/_auth/settings': typeof AuthSettingsRoute
   '/_public/cambiar-password': typeof PublicCambiarPasswordRoute
+  '/_public/creditos': typeof PublicCreditosRoute
   '/_public/faq': typeof PublicFaqRoute
   '/_public/recuperar-password': typeof PublicRecuperarPasswordRoute
   '/_public/verificar-codigo': typeof PublicVerificarCodigoRoute
   '/_public/': typeof PublicIndexRoute
+  '/_auth/crear-oferta/$id': typeof AuthCrearOfertaIdRoute
   '/_auth/dashboard/clientes': typeof AuthDashboardClientesRoute
-  '/_auth/dashboard/contratos': typeof AuthDashboardContratosRoute
+  '/_auth/dashboard/contratos': typeof AuthDashboardContratosRouteWithChildren
   '/_auth/dashboard/inmuebles': typeof AuthDashboardInmueblesRoute
+  '/_auth/dashboard/proponer-contrato': typeof AuthDashboardProponerContratoRoute
+  '/_public/publicacion-tour-3d/$id': typeof PublicPublicacionTour3dIdRoute
   '/_public/publicacion/$id': typeof PublicPublicacionIdRoute
   '/_auth/dashboard/': typeof AuthDashboardIndexRoute
+  '/_auth/dashboard/contratos/$id': typeof AuthDashboardContratosIdRoute
+  '/_auth/dashboard/contratos/': typeof AuthDashboardContratosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -188,59 +254,79 @@ export interface FileRouteTypes {
     | '/$'
     | '/'
     | '/dashboard'
+    | '/favoritos'
     | '/gestionar-usuarios'
     | '/profile'
     | '/publicar'
     | '/reportes'
     | '/settings'
     | '/cambiar-password'
+    | '/creditos'
     | '/faq'
     | '/recuperar-password'
     | '/verificar-codigo'
+    | '/crear-oferta/$id'
     | '/dashboard/clientes'
     | '/dashboard/contratos'
     | '/dashboard/inmuebles'
+    | '/dashboard/proponer-contrato'
+    | '/publicacion-tour-3d/$id'
     | '/publicacion/$id'
     | '/dashboard/'
+    | '/dashboard/contratos/$id'
+    | '/dashboard/contratos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$'
     | '/'
+    | '/favoritos'
     | '/gestionar-usuarios'
     | '/profile'
     | '/publicar'
     | '/reportes'
     | '/settings'
     | '/cambiar-password'
+    | '/creditos'
     | '/faq'
     | '/recuperar-password'
     | '/verificar-codigo'
+    | '/crear-oferta/$id'
     | '/dashboard/clientes'
-    | '/dashboard/contratos'
     | '/dashboard/inmuebles'
+    | '/dashboard/proponer-contrato'
+    | '/publicacion-tour-3d/$id'
     | '/publicacion/$id'
     | '/dashboard'
+    | '/dashboard/contratos/$id'
+    | '/dashboard/contratos'
   id:
     | '__root__'
     | '/$'
     | '/_auth'
     | '/_public'
     | '/_auth/dashboard'
+    | '/_auth/favoritos'
     | '/_auth/gestionar-usuarios'
     | '/_auth/profile'
     | '/_auth/publicar'
     | '/_auth/reportes'
     | '/_auth/settings'
     | '/_public/cambiar-password'
+    | '/_public/creditos'
     | '/_public/faq'
     | '/_public/recuperar-password'
     | '/_public/verificar-codigo'
     | '/_public/'
+    | '/_auth/crear-oferta/$id'
     | '/_auth/dashboard/clientes'
     | '/_auth/dashboard/contratos'
     | '/_auth/dashboard/inmuebles'
+    | '/_auth/dashboard/proponer-contrato'
+    | '/_public/publicacion-tour-3d/$id'
     | '/_public/publicacion/$id'
     | '/_auth/dashboard/'
+    | '/_auth/dashboard/contratos/$id'
+    | '/_auth/dashboard/contratos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -300,6 +386,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicFaqRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/creditos': {
+      id: '/_public/creditos'
+      path: '/creditos'
+      fullPath: '/creditos'
+      preLoaderRoute: typeof PublicCreditosRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/cambiar-password': {
       id: '/_public/cambiar-password'
       path: '/cambiar-password'
@@ -342,6 +435,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthGestionarUsuariosRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/favoritos': {
+      id: '/_auth/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof AuthFavoritosRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/dashboard': {
       id: '/_auth/dashboard'
       path: '/dashboard'
@@ -362,6 +462,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/publicacion/$id'
       preLoaderRoute: typeof PublicPublicacionIdRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/_public/publicacion-tour-3d/$id': {
+      id: '/_public/publicacion-tour-3d/$id'
+      path: '/publicacion-tour-3d/$id'
+      fullPath: '/publicacion-tour-3d/$id'
+      preLoaderRoute: typeof PublicPublicacionTour3dIdRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_auth/dashboard/proponer-contrato': {
+      id: '/_auth/dashboard/proponer-contrato'
+      path: '/proponer-contrato'
+      fullPath: '/dashboard/proponer-contrato'
+      preLoaderRoute: typeof AuthDashboardProponerContratoRouteImport
+      parentRoute: typeof AuthDashboardRoute
     }
     '/_auth/dashboard/inmuebles': {
       id: '/_auth/dashboard/inmuebles'
@@ -384,20 +498,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthDashboardClientesRouteImport
       parentRoute: typeof AuthDashboardRoute
     }
+    '/_auth/crear-oferta/$id': {
+      id: '/_auth/crear-oferta/$id'
+      path: '/crear-oferta/$id'
+      fullPath: '/crear-oferta/$id'
+      preLoaderRoute: typeof AuthCrearOfertaIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/dashboard/contratos/': {
+      id: '/_auth/dashboard/contratos/'
+      path: '/'
+      fullPath: '/dashboard/contratos/'
+      preLoaderRoute: typeof AuthDashboardContratosIndexRouteImport
+      parentRoute: typeof AuthDashboardContratosRoute
+    }
+    '/_auth/dashboard/contratos/$id': {
+      id: '/_auth/dashboard/contratos/$id'
+      path: '/$id'
+      fullPath: '/dashboard/contratos/$id'
+      preLoaderRoute: typeof AuthDashboardContratosIdRouteImport
+      parentRoute: typeof AuthDashboardContratosRoute
+    }
   }
 }
 
+interface AuthDashboardContratosRouteChildren {
+  AuthDashboardContratosIdRoute: typeof AuthDashboardContratosIdRoute
+  AuthDashboardContratosIndexRoute: typeof AuthDashboardContratosIndexRoute
+}
+
+const AuthDashboardContratosRouteChildren: AuthDashboardContratosRouteChildren =
+  {
+    AuthDashboardContratosIdRoute: AuthDashboardContratosIdRoute,
+    AuthDashboardContratosIndexRoute: AuthDashboardContratosIndexRoute,
+  }
+
+const AuthDashboardContratosRouteWithChildren =
+  AuthDashboardContratosRoute._addFileChildren(
+    AuthDashboardContratosRouteChildren,
+  )
+
 interface AuthDashboardRouteChildren {
   AuthDashboardClientesRoute: typeof AuthDashboardClientesRoute
-  AuthDashboardContratosRoute: typeof AuthDashboardContratosRoute
+  AuthDashboardContratosRoute: typeof AuthDashboardContratosRouteWithChildren
   AuthDashboardInmueblesRoute: typeof AuthDashboardInmueblesRoute
+  AuthDashboardProponerContratoRoute: typeof AuthDashboardProponerContratoRoute
   AuthDashboardIndexRoute: typeof AuthDashboardIndexRoute
 }
 
 const AuthDashboardRouteChildren: AuthDashboardRouteChildren = {
   AuthDashboardClientesRoute: AuthDashboardClientesRoute,
-  AuthDashboardContratosRoute: AuthDashboardContratosRoute,
+  AuthDashboardContratosRoute: AuthDashboardContratosRouteWithChildren,
   AuthDashboardInmueblesRoute: AuthDashboardInmueblesRoute,
+  AuthDashboardProponerContratoRoute: AuthDashboardProponerContratoRoute,
   AuthDashboardIndexRoute: AuthDashboardIndexRoute,
 }
 
@@ -407,39 +560,47 @@ const AuthDashboardRouteWithChildren = AuthDashboardRoute._addFileChildren(
 
 interface AuthRouteChildren {
   AuthDashboardRoute: typeof AuthDashboardRouteWithChildren
+  AuthFavoritosRoute: typeof AuthFavoritosRoute
   AuthGestionarUsuariosRoute: typeof AuthGestionarUsuariosRoute
   AuthProfileRoute: typeof AuthProfileRoute
   AuthPublicarRoute: typeof AuthPublicarRoute
   AuthReportesRoute: typeof AuthReportesRoute
   AuthSettingsRoute: typeof AuthSettingsRoute
+  AuthCrearOfertaIdRoute: typeof AuthCrearOfertaIdRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthDashboardRoute: AuthDashboardRouteWithChildren,
+  AuthFavoritosRoute: AuthFavoritosRoute,
   AuthGestionarUsuariosRoute: AuthGestionarUsuariosRoute,
   AuthProfileRoute: AuthProfileRoute,
   AuthPublicarRoute: AuthPublicarRoute,
   AuthReportesRoute: AuthReportesRoute,
   AuthSettingsRoute: AuthSettingsRoute,
+  AuthCrearOfertaIdRoute: AuthCrearOfertaIdRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface PublicRouteChildren {
   PublicCambiarPasswordRoute: typeof PublicCambiarPasswordRoute
+  PublicCreditosRoute: typeof PublicCreditosRoute
   PublicFaqRoute: typeof PublicFaqRoute
   PublicRecuperarPasswordRoute: typeof PublicRecuperarPasswordRoute
   PublicVerificarCodigoRoute: typeof PublicVerificarCodigoRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicPublicacionTour3dIdRoute: typeof PublicPublicacionTour3dIdRoute
   PublicPublicacionIdRoute: typeof PublicPublicacionIdRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
   PublicCambiarPasswordRoute: PublicCambiarPasswordRoute,
+  PublicCreditosRoute: PublicCreditosRoute,
   PublicFaqRoute: PublicFaqRoute,
   PublicRecuperarPasswordRoute: PublicRecuperarPasswordRoute,
   PublicVerificarCodigoRoute: PublicVerificarCodigoRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicPublicacionTour3dIdRoute: PublicPublicacionTour3dIdRoute,
   PublicPublicacionIdRoute: PublicPublicacionIdRoute,
 }
 

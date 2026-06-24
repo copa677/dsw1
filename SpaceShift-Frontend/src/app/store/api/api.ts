@@ -20,7 +20,13 @@ export const api = createApi({
     "Messages",
     "Profile",
     "USUARIOS",
+    "Favoritos",
+    "Contratos",
+    "Pagos",
+    "Videos",
+    "Clientes",
   ],
 
   endpoints: () => ({}),
 })
+
