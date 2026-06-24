@@ -136,6 +136,7 @@ export function PasoDetalles({ form }: { form: any }) {
                           precioPorDia: 0,
                           maxHorasSeguidas: 0,
                           horarioLimiteUso: "",
+                          sancionIncumplimiento: "",
                         },
                       ])
                     }
@@ -272,6 +273,16 @@ export function PasoDetalles({ form }: { form: any }) {
                               </div>
                             )}
                           </div>
+
+                          <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                            <Label className="text-xs font-semibold text-slate-700">Sanción o Multa por Incumplimiento del Dispositivo</Label>
+                            <Input
+                              value={device.sancionIncumplimiento || ""}
+                              placeholder="Ej: Multa de $10 USD o corte automático del servicio"
+                              onChange={(e) => updateDevice(index, "sancionIncumplimiento", e.target.value)}
+                              className="text-xs"
+                            />
+                          </div>
                         </div>
 
                         <div className="mt-3 flex justify-end">
@@ -294,6 +305,7 @@ export function PasoDetalles({ form }: { form: any }) {
           }}
         />
       </div>
+
     </div>
   )
 }
